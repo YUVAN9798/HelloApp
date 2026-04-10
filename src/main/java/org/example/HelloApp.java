@@ -2,23 +2,13 @@ package org.example;
 public class HelloApp {
     public static void main(String[] args) {
 
-
+        // Default case
         if (args.length == 0) {
             System.out.println("Hello, World!");
         } else {
-
-            StringBuilder nameBuilder = new StringBuilder();
-
-
-            for (String name : args) {
-                nameBuilder.append(name).append(", ");
-            }
-
-
-            String result = nameBuilder.substring(0, nameBuilder.length() - 2);
-
-            System.out.println("Hello, " + result + "!");
+            // Using String.join()
+            String names = String.join(", ", args);
+            System.out.println("Hello, " + names + "!");
         }
     }
-}
 }
