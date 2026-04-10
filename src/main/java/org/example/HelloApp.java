@@ -2,21 +2,21 @@ package org.example;
 public class HelloApp {
     public static void main(String[] args) {
 
-        if (args.length > 0) {
+
+        if (args.length == 0) {
+            System.out.println("Hello, World!");
+        } else {
 
             StringBuilder names = new StringBuilder();
 
-            for (int i = 0; i < args.length; i++) {
-                names.append(args[i]);
 
-                if (i < args.length - 1) {
-                    names.append(", ");
-                }
+            for (String name : args) {
+                names.append(name).append(", ");
             }
 
+            names.setLength(names.length() - 2);
+
             System.out.println("Hello, " + names.toString() + "!");
-        } else {
-            System.out.println("Hello, World!");
         }
     }
 }
